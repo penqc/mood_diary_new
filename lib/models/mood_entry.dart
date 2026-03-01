@@ -3,15 +3,15 @@ class MoodEntry {
   String mood;
   String note;
   DateTime date;
-  String? imagePath;
+  List<String> imagePaths;
 
   MoodEntry({
     this.id,
     required this.mood,
     required this.note,
     required this.date,
-    this.imagePath,
-  });
+    List<String>? imagePaths,
+  }) : imagePaths = imagePaths ?? [];
 
   Map<String, dynamic> toMap() {
     return {
@@ -19,7 +19,7 @@ class MoodEntry {
       'mood': mood,
       'note': note,
       'date': date.toIso8601String(),
-      'imagePath': imagePath,
+      'imagePaths': imagePaths.join(','), // 用逗号分隔存储多个路径
     };
   }
 
@@ -29,7 +29,9 @@ class MoodEntry {
       mood: map['mood'],
       note: map['note'],
       date: DateTime.parse(map['date']),
-      imagePath: map['imagePath'],
+      imagePaths: map['imagePaths'] != null
+          ? (map['imagePaths'] as String).split(',').where((path) => path.isNotEmpty).toList()
+          : [],
     );
   }
 }
